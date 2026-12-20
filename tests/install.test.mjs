@@ -58,8 +58,8 @@ test('Inspect and verify call only client information commands', () => {
 test('Discovery does not imply invocation or permission to replace a pinned version', () => {
   assert.match(spec.workflow.join(' '), /вызов/)
   assert.match(spec.workflow.join(' '), /не заменяй/i)
-  assert.match(spec.clients.codex.expect,/neurosouz:beszel-signal-check/)
-  assert.match(spec.first_try.beszel, /питани/)
+  assert.match(spec.clients.codex.expect,/neurosouz:neurosouz-proof/)
+  assert.match(spec.first_try.graph, /max_up/)
   assert.doesNotMatch(JSON.stringify(spec),/оба имени|оба навыка|обоих навыков/)
   for(const name of Object.keys(spec.plugin.skills)) assert.ok(readme.includes(name))
 })
