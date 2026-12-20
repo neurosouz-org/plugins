@@ -1,0 +1,16 @@
+{
+  "name": "neurosouz",
+  "version": "0.1.0",
+  "description": "Подготовьте вклад в библиотеку Нейросоюза или проверьте чужой опыт перед публикацией.",
+  "author": {
+    "name": "НЕЙРОСОЮЗ",
+    "url": "https://github.com/neurosouz-org"
+  },
+  "homepage": "https://github.com/neurosouz-org/plugins",
+  "repository": "https://github.com/neurosouz-org/plugins",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "okf",
+    "peer-review"
+  ]
+}

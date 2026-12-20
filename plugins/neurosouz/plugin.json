@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neurosouz",
+  "version": "0.1.0",
+  "description": "Подготовьте вклад в библиотеку Нейросоюза или проверьте чужой опыт перед публикацией.",
+  "author": {
+    "name": "НЕЙРОСОЮЗ",
+    "url": "https://github.com/neurosouz-org"
+  },
+  "homepage": "https://github.com/neurosouz-org/plugins",
+  "repository": "https://github.com/neurosouz-org/plugins",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "okf",
+    "peer-review"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "НЕЙРОСОЮЗ",
+        "shortDescription": "Подготовьте вклад в библиотеку Нейросоюза или проверьте чужой опыт перед публикацией.",
+        "longDescription": "Два навыка для подготовки и рецензирования практик Нейросоюза. Помогают отличить наблюдение автора от независимой проверки и подготовить текст для библиотеки.",
+        "developerName": "НЕЙРОСОЮЗ",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/neurosouz-org/plugins",
+        "defaultPrompt": [
+          "Подготовь мой пример для Нейросоюза. Оставь черновик здесь.",
+          "Проверь карточку для библиотеки Нейросоюза перед отправкой."
+        ]
+      }
+    }
+  }
+}

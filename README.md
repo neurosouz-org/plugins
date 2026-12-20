@@ -1,0 +1,73 @@
+# НЕЙРОСОЮЗ · Навыки для агента
+
+Один плагин, два навыка. **Автор** превращает рабочий пример в черновик для [открытой библиотеки](https://github.com/neurosouz-org/library). **Рецензент** проверяет его до отправки и помогает понять, что сможет повторить другой человек.
+
+## Установка
+
+Выбери свой клиент и скопируй **один блок** в терминал. Нужны установленный клиент и Git. Проверь источник в запросе на подтверждение. После установки открой новый чат. Если клиент уже запущен, перезапусти его.
+
+### BB
+
+```sh
+bb plugin install https://github.com/neurosouz-org/plugins
+```
+
+Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки открой список плагинов BB или выполни `bb skill list` и найди оба имени ниже.
+
+### Claude Code
+
+```sh
+claude plugin install neurosouz --marketplace https://github.com/neurosouz-org/plugins.git
+```
+
+Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Проверь через `claude plugin details neurosouz@neurosouz-org`. В разделе Skills должно быть два пункта.
+
+Если клиент не знает параметр `--marketplace`, выполни в терминале эти две команды вместо первой.
+
+```sh
+claude plugin marketplace add https://github.com/neurosouz-org/plugins.git
+claude plugin install neurosouz@neurosouz-org
+```
+
+### Codex
+
+```sh
+codex plugin marketplace add https://github.com/neurosouz-org/plugins.git
+codex plugin add neurosouz@neurosouz-org
+```
+
+Первая команда подключает каталог к текущему профилю Codex, вторая устанавливает плагин. Проверь через `codex plugin list --marketplace neurosouz-org`. Если подкоманда `plugin` недоступна, проверь версию Codex CLI.
+
+## Первый запуск
+
+В новом чате отправь один из этих примеров. Доступ к твоим серверам и репозиториям не понадобится.
+
+**[neurosouz-contribute](plugins/neurosouz/skills/neurosouz-contribute/SKILL.md) · Подготовить вклад**
+
+> Подготовь черновик для Нейросоюза по вымышленному примеру. В версии 0.1.0 агент принял измерение возрастом 180 секунд, а через секунду попросил его обновить. Порог 180 секунд. Собери одну карточку OKF. Работай только с этим текстом, ничего не отправляй.
+
+Ожидай готовый Markdown с условиями, наблюдением и границами применимости. Недостающие данные останутся открытыми.
+
+**[neurosouz-proof](plugins/neurosouz/skills/neurosouz-proof/SKILL.md) · Проверить материал**
+
+> Проверь карточку для библиотеки Нейросоюза. В ней написано «Отчёту 6 секунд, поэтому показание возрастом 181 секунда годится при пороге 180». Оцени только текст, ничего не запускай и не отправляй.
+
+Рецензент должен заметить разницу между возрастом отчёта и измерения. В ответе будут отдельно разобраны допустимость публикации, основания для вывода и воспроизводимость.
+
+## Что устанавливается
+
+Внутри находятся два файла инструкций и манифесты клиентов. BB требует серверную точку входа. Её [код](server.ts) не регистрирует инструментов или фоновых задач. В пакете нет MCP-серверов, ключей, подключений к аккаунтам и автоматической отправки материалов. Сам агент продолжает работать с доступами и ограничениями твоего клиента. Для внешних действий требуется отдельное разрешение.
+
+[Карта и примеры](https://github.com/neurosouz-org/library) живут отдельно. Плагин можно использовать с текстом из чата или с разрешённой копией карты. При обновлении статей переустанавливать его не нужно. Если работаешь только в BB, достаточно установки в BB.
+
+## Обновление и удаление
+
+| Клиент | Обновить | Удалить плагин |
+|---|---|---|
+| BB | `bb plugin update neurosouz` | `bb plugin remove neurosouz` |
+| Claude Code | `claude plugin marketplace update neurosouz-org`, затем `claude plugin update neurosouz@neurosouz-org` | `claude plugin uninstall neurosouz@neurosouz-org` |
+| Codex | `codex plugin marketplace upgrade neurosouz-org`, затем `codex plugin add neurosouz@neurosouz-org` | `codex plugin remove neurosouz@neurosouz-org` |
+
+Чтобы отключить и каталог, после удаления плагина выполни `claude plugin marketplace remove neurosouz-org` или `codex plugin marketplace remove neurosouz-org` в соответствующем клиенте.
+
+[Условия использования](LICENSE.md) · [Плагины BB](https://getbb.app/plugin-guide) · [Claude Code](https://code.claude.com/docs/en/plugins/install) · [Плагины OpenAI](https://developers.openai.com/plugins/build/plugins)
