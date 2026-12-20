@@ -2,14 +2,28 @@
 
 Один плагин, два навыка. **Автор** превращает рабочий пример в черновик для [открытой библиотеки](https://github.com/neurosouz-org/library). **Рецензент** проверяет его до отправки и помогает понять, что сможет повторить другой человек.
 
+## Подключить агента
+
+Скопируй промпт в BB, Claude Code или Codex. Агент проверит установку и спросит разрешение перед изменениями.
+
+```text
+Подключи Нейросоюз в текущем клиенте по инструкции из JSON
+https://raw.githubusercontent.com/neurosouz-org/plugins/main/install.json
+Проверь текущую установку. Разрешён только плагин neurosouz из neurosouz-org/plugins.
+Перед изменениями покажи команды и дождись моего согласия.
+Проверь оба навыка, покажи карту задач и предложи первый опыт. Ничего не публикуй.
+```
+
+[Установить вручную](#установка) · [Попробовать без установки](https://github.com/neurosouz-org/library/blob/main/map/trial.md) · [Карта задач](https://github.com/neurosouz-org/library/blob/main/map/start.md)
+
 ## Установка
 
-Выбери свой клиент и скопируй **один блок** в терминал. Нужны установленный клиент и Git. Проверь источник в запросе на подтверждение. После установки открой новый чат. Если клиент уже запущен, перезапусти его.
+Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.1.0](https://github.com/neurosouz-org/plugins/tree/v0.1.0). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
 
 ### BB
 
 ```sh
-bb plugin install https://github.com/neurosouz-org/plugins
+bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.1.0
 ```
 
 Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки открой список плагинов BB или выполни `bb skill list` и найди оба имени ниже.
@@ -17,7 +31,7 @@ bb plugin install https://github.com/neurosouz-org/plugins
 ### Claude Code
 
 ```sh
-claude plugin install neurosouz --marketplace https://github.com/neurosouz-org/plugins.git
+claude plugin install neurosouz --marketplace 'https://github.com/neurosouz-org/plugins.git#v0.1.0'
 ```
 
 Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Проверь через `claude plugin details neurosouz@neurosouz-org`. В разделе Skills должно быть два пункта.
@@ -25,20 +39,22 @@ claude plugin install neurosouz --marketplace https://github.com/neurosouz-org/p
 Если клиент не знает параметр `--marketplace`, выполни в терминале эти две команды вместо первой.
 
 ```sh
-claude plugin marketplace add https://github.com/neurosouz-org/plugins.git
+claude plugin marketplace add 'https://github.com/neurosouz-org/plugins.git#v0.1.0'
 claude plugin install neurosouz@neurosouz-org
 ```
 
 ### Codex
 
 ```sh
-codex plugin marketplace add https://github.com/neurosouz-org/plugins.git
+codex plugin marketplace add https://github.com/neurosouz-org/plugins.git --ref v0.1.0
 codex plugin add neurosouz@neurosouz-org
 ```
 
-Первая команда подключает каталог к текущему профилю Codex, вторая устанавливает плагин. Проверь через `codex plugin list --marketplace neurosouz-org`. Если подкоманда `plugin` недоступна, проверь версию Codex CLI.
+Первая команда подключает каталог к текущему профилю Codex, вторая устанавливает плагин. Проверь через `codex plugin list --marketplace neurosouz-org`. В каталоге, который напечатала команда установки, проверь обе папки внутри `skills/`. Если подкоманда `plugin` недоступна, проверь версию Codex CLI.
 
 ## Первый запуск
+
+[Карта задач](https://github.com/neurosouz-org/library/blob/main/map/start.md) · [Опыт на минуту](https://github.com/neurosouz-org/library/blob/main/map/trial.md) · [Как поделиться результатом](https://github.com/neurosouz-org/library/blob/main/CONTRIBUTING.md)
 
 В новом чате отправь один из этих примеров. Доступ к твоим серверам и репозиториям не понадобится.
 
@@ -61,6 +77,8 @@ codex plugin add neurosouz@neurosouz-org
 [Карта и примеры](https://github.com/neurosouz-org/library) живут отдельно. Плагин можно использовать с текстом из чата или с разрешённой копией карты. При обновлении статей переустанавливать его не нужно. Если работаешь только в BB, достаточно установки в BB.
 
 ## Обновление и удаление
+
+Команды обновления ниже относятся к отслеживаемой ветке или диапазону версий. Закреплённый тег остаётся на выбранной версии. Для перехода на другой выпуск отдельно сверь его источник и инструкцию.
 
 | Клиент | Обновить | Удалить плагин |
 |---|---|---|
