@@ -1,7 +1,7 @@
 {
   "name": "neurosouz",
-  "version": "0.1.0",
-  "description": "Подготовьте вклад в библиотеку Нейросоюза или проверьте чужой опыт перед публикацией.",
+  "version": "0.2.0",
+  "description": "Подготовьте вклад в Нейросоюз, проверьте его или разберите сигналы мониторинга Beszel.",
   "author": {
     "name": "НЕЙРОСОЮЗ",
     "url": "https://github.com/neurosouz-org"
@@ -11,6 +11,7 @@
   "license": "CC-BY-4.0",
   "keywords": [
     "okf",
-    "peer-review"
+    "peer-review",
+    "beszel"
   ]
 }

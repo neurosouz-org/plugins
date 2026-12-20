@@ -8,7 +8,7 @@ const readme = read('README.md');
 const source = 'https://github.com/neurosouz-org/plugins';
 const tag = 'v' + JSON.parse(read('package.json')).version;
 
-test('Agent data describes this release and the two skills in the package', () => {
+test('Agent data describes this release and all skills in the package', () => {
   assert.equal(spec.schema_version, 1);
   assert.equal(spec.plugin.name, 'neurosouz');
   assert.equal(spec.plugin.repository, source);
@@ -54,3 +54,12 @@ test('Inspect and verify call only client information commands', () => {
     }
   }
 });
+
+test('Discovery does not imply invocation or permission to replace a pinned version', () => {
+  assert.match(spec.workflow.join(' '), /вызов/)
+  assert.match(spec.workflow.join(' '), /не заменяй/i)
+  assert.match(spec.clients.codex.expect,/neurosouz:beszel-signal-check/)
+  assert.match(spec.first_try.beszel, /питани/)
+  assert.doesNotMatch(JSON.stringify(spec),/оба имени|оба навыка|обоих навыков/)
+  for(const name of Object.keys(spec.plugin.skills)) assert.ok(readme.includes(name))
+})

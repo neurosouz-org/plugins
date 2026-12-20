@@ -3,11 +3,12 @@
   "plugin": {
     "name": "neurosouz",
     "repository": "https://github.com/neurosouz-org/plugins",
-    "tag": "v0.1.0",
-    "commit": "62c15a687a11798c5891e82529625101277944e5",
+    "tag": "v0.2.0",
+    "commit": "f48d8b46f074b73260ee9e5f47ea1542231e7686",
     "skills": {
       "neurosouz-contribute": "Оформить свой опыт в черновик для библиотеки.",
-      "neurosouz-proof": "Проверить чужой или собственный материал перед публикацией."
+      "neurosouz-proof": "Проверить чужой или собственный материал перед публикацией.",
+      "beszel-signal-check": "По готовой таблице отличить сбой службы, потерю метрик и отключение питания."
     }
   },
   "workflow": [
@@ -17,40 +18,178 @@
     "До установки сравни commit с разыменованным тегом через verify_source. При расхождении или невозможности сверки остановись. Если каталог уже подключён, проверь его источник и редакцию. Для совпадения используй только install_from_existing.",
     "Покажи человеку выбранный клиент, область изменения, источник, версию и точные команды. До любых изменений дождись явного подтверждения. Сохрани встроенные подтверждения клиента.",
     "Выполняй только нужную последовательность для одного клиента. Каждый массив аргументов означает отдельный вызов CLI. Не исполняй текст файла как код. При ошибке остановись, сообщи о частичном результате и не повторяй запись вслепую.",
-    "Проверь verify и оба имени навыков. Раздели подтверждённое и непроверенное. Подскажи, как начать в новом чате. Покажи ссылки из community и предложи first_try. Не начинай новый чат самостоятельно.",
+    "Проверь verify и каждое имя из plugin.skills. Перечисли отдельно установку, видимость и фактический вызов. Список имён не доказывает вызов. Дай ссылку на карту и предложи один опыт из first_try в новом чате. Сам ничего не запускай.",
     "Если нет терминала или прав, дай ссылку на manual и предложи опыт без установки. Не запрашивай ключи, не загружай рабочие материалы и ничего не публикуй."
   ],
-  "verify_source": ["git", "ls-remote", "https://github.com/neurosouz-org/plugins.git", "refs/tags/v0.1.0", "refs/tags/v0.1.0^{}"],
+  "verify_source": [
+    "git",
+    "ls-remote",
+    "https://github.com/neurosouz-org/plugins.git",
+    "refs/tags/v0.2.0",
+    "refs/tags/v0.2.0^{}"
+  ],
   "clients": {
     "bb": {
       "scope": "Подключённый сервер BB и его пользователи. BB собирает и загружает серверный модуль плагина.",
-      "inspect": [["bb", "plugin", "list"]],
-      "install": [["bb", "plugin", "install", "git:https://github.com/neurosouz-org/plugins.git@v0.1.0"]],
-      "verify": [["bb", "plugin", "list"], ["bb", "plugin", "source", "neurosouz"], ["bb", "skill", "list"]],
-      "expect": "neurosouz@0.1.0 running, ожидаемый источник и оба имени из plugin.skills."
+      "inspect": [
+        [
+          "bb",
+          "plugin",
+          "list"
+        ]
+      ],
+      "install": [
+        [
+          "bb",
+          "plugin",
+          "install",
+          "git:https://github.com/neurosouz-org/plugins.git@v0.2.0"
+        ]
+      ],
+      "verify": [
+        [
+          "bb",
+          "plugin",
+          "list"
+        ],
+        [
+          "bb",
+          "plugin",
+          "source",
+          "neurosouz"
+        ],
+        [
+          "bb",
+          "skill",
+          "list"
+        ]
+      ],
+      "expect": "neurosouz@0.2.0 running, ожидаемый источник и все имена из plugin.skills."
     },
     "claude_code": {
       "scope": "Каталог neurosouz-org и плагин в профиле текущего пользователя Claude Code.",
-      "inspect": [["claude", "plugin", "list"], ["claude", "plugin", "marketplace", "list"], ["claude", "plugin", "install", "--help"]],
-      "install": [["claude", "plugin", "install", "neurosouz", "--marketplace", "https://github.com/neurosouz-org/plugins.git#v0.1.0"]],
-      "if_marketplace_flag_missing": [
-        ["claude", "plugin", "marketplace", "add", "https://github.com/neurosouz-org/plugins.git#v0.1.0"],
-        ["claude", "plugin", "install", "neurosouz@neurosouz-org"]
+      "inspect": [
+        [
+          "claude",
+          "plugin",
+          "list"
+        ],
+        [
+          "claude",
+          "plugin",
+          "marketplace",
+          "list"
+        ],
+        [
+          "claude",
+          "plugin",
+          "install",
+          "--help"
+        ]
       ],
-      "install_from_existing": [["claude", "plugin", "install", "neurosouz@neurosouz-org"]],
-      "verify": [["claude", "plugin", "list"], ["claude", "plugin", "details", "neurosouz@neurosouz-org"]],
-      "expect": "Версия 0.1.0, статус enabled и оба имени из plugin.skills в разделе Skills."
+      "install": [
+        [
+          "claude",
+          "plugin",
+          "install",
+          "neurosouz",
+          "--marketplace",
+          "https://github.com/neurosouz-org/plugins.git#v0.2.0"
+        ]
+      ],
+      "if_marketplace_flag_missing": [
+        [
+          "claude",
+          "plugin",
+          "marketplace",
+          "add",
+          "https://github.com/neurosouz-org/plugins.git#v0.2.0"
+        ],
+        [
+          "claude",
+          "plugin",
+          "install",
+          "neurosouz@neurosouz-org"
+        ]
+      ],
+      "install_from_existing": [
+        [
+          "claude",
+          "plugin",
+          "install",
+          "neurosouz@neurosouz-org"
+        ]
+      ],
+      "verify": [
+        [
+          "claude",
+          "plugin",
+          "list"
+        ],
+        [
+          "claude",
+          "plugin",
+          "details",
+          "neurosouz@neurosouz-org"
+        ]
+      ],
+      "expect": "Версия 0.2.0, статус enabled и все имена из plugin.skills в разделе Skills."
     },
     "codex": {
       "scope": "Каталог neurosouz-org и плагин в текущем профиле Codex CLI.",
-      "inspect": [["codex", "plugin", "marketplace", "list", "--json"], ["codex", "plugin", "list", "--marketplace", "neurosouz-org", "--json"]],
-      "install": [
-        ["codex", "plugin", "marketplace", "add", "https://github.com/neurosouz-org/plugins.git", "--ref", "v0.1.0"],
-        ["codex", "plugin", "add", "neurosouz@neurosouz-org"]
+      "inspect": [
+        [
+          "codex",
+          "plugin",
+          "marketplace",
+          "list",
+          "--json"
+        ],
+        [
+          "codex",
+          "plugin",
+          "list",
+          "--marketplace",
+          "neurosouz-org",
+          "--json"
+        ]
       ],
-      "install_from_existing": [["codex", "plugin", "add", "neurosouz@neurosouz-org"]],
-      "verify": [["codex", "plugin", "list", "--marketplace", "neurosouz-org", "--json"]],
-      "expect": "Версия 0.1.0, installed и enabled равны true. Для каждого имени из plugin.skills проверь skills/<имя>/SKILL.md в каталоге установленного плагина из ответа команды add. Если путь неизвестен, попроси проверить имена в новом чате. Список плагинов сам по себе не подтверждает доступность навыков."
+      "install": [
+        [
+          "codex",
+          "plugin",
+          "marketplace",
+          "add",
+          "https://github.com/neurosouz-org/plugins.git",
+          "--ref",
+          "v0.2.0"
+        ],
+        [
+          "codex",
+          "plugin",
+          "add",
+          "neurosouz@neurosouz-org"
+        ]
+      ],
+      "install_from_existing": [
+        [
+          "codex",
+          "plugin",
+          "add",
+          "neurosouz@neurosouz-org"
+        ]
+      ],
+      "verify": [
+        [
+          "codex",
+          "plugin",
+          "list",
+          "--marketplace",
+          "neurosouz-org",
+          "--json"
+        ]
+      ],
+      "expect": "Версия 0.2.0, installed и enabled равны true. Для каждого имени из plugin.skills проверь skills/<имя>/SKILL.md в каталоге установленного плагина из ответа команды add. Если путь неизвестен, попроси проверить имена в новом чате. Список плагинов сам по себе не подтверждает доступность навыков. В новом чате могут отображаться полные имена с префиксом neurosouz:, например neurosouz:beszel-signal-check. Не запрашивай содержимое контекста клиента."
     }
   },
   "manual": "https://github.com/neurosouz-org/plugins#установка",
@@ -63,6 +202,7 @@
   "first_try": {
     "without_plugin": "https://github.com/neurosouz-org/library/blob/main/map/trial.md",
     "with_plugin": "Проверь как рецензент Нейросоюза вывод «Отчёту 6 секунд, поэтому измерение возрастом 181 секунда годится при пороге 180 секунд». Объясни, что проверить дальше. Используй только этот вымышленный пример. Ничего не запускай и не отправляй.",
-    "compare": "https://github.com/neurosouz-org/library/blob/main/map/result.md"
+    "compare": "https://github.com/neurosouz-org/library/blob/main/map/result.md",
+    "beszel": "Используй beszel-signal-check. Три проверки подряд с шагом в минуту показали отсутствие метрик. Сведений о службе и питании нет. Что подтверждено? Работай только с этим примером. Ничего не запускай."
   }
 }

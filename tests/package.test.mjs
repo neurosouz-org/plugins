@@ -9,7 +9,7 @@ const read = p => readFileSync(p, "utf8");
 const json = p => JSON.parse(read(p));
 const pkg = json("package.json");
 const base = "./plugins/neurosouz";
-const names = ["neurosouz-contribute", "neurosouz-proof"];
+const names = ["beszel-signal-check", "neurosouz-contribute", "neurosouz-proof"];
 const catalog = json(".agents/plugins/marketplace.json");
 const claude = json(".claude-plugin/marketplace.json");
 
