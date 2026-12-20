@@ -1,7 +1,7 @@
 {
   "name": "neurosouz",
-  "version": "0.2.0",
-  "description": "Подготовьте вклад в Нейросоюз, проверьте его или разберите сигналы мониторинга Beszel.",
+  "version": "0.3.0",
+  "description": "Помогает предложить и проверить вклад в карту Нейросоюза.",
   "author": {
     "name": "НЕЙРОСОЮЗ",
     "url": "https://github.com/neurosouz-org"
@@ -12,6 +12,6 @@
   "keywords": [
     "okf",
     "peer-review",
-    "beszel"
+    "skills"
   ]
 }

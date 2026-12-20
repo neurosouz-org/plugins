@@ -1,15 +1,14 @@
 {
   "name": "bb-plugin-neurosouz",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Подготовьте вклад в Нейросоюз, проверьте его или разберите сигналы мониторинга Beszel.",
+  "description": "Помогает предложить и проверить вклад в карту Нейросоюза.",
   "keywords": [
     "bb-plugin",
     "okf",
     "peer-review",
-    "skills",
-    "beszel"
+    "skills"
   ],
   "repository": {
     "type": "git",
@@ -22,7 +21,7 @@
   },
   "bb": {
     "name": "НЕЙРОСОЮЗ",
-    "description": "Подготовьте вклад в Нейросоюз, проверьте его или разберите сигналы мониторинга Beszel.",
+    "description": "Помогает предложить и проверить вклад в карту Нейросоюза.",
     "branding": {
       "icon": "NotebookPen"
     },
