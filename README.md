@@ -18,12 +18,12 @@ https://raw.githubusercontent.com/neurosouz-org/plugins/main/install.json
 
 ## Установка
 
-Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.3.0](https://github.com/neurosouz-org/plugins/tree/v0.3.0). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
+Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.4.0](https://github.com/neurosouz-org/plugins/tree/v0.4.0). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
 
 ### BB
 
 ```sh
-bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.3.0
+bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.4.0
 ```
 
 Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки открой список плагинов BB или выполни `bb skill list` и найди оба имени ниже.
@@ -31,7 +31,7 @@ bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.3.0
 ### Claude Code
 
 ```sh
-claude plugin install neurosouz --marketplace 'https://github.com/neurosouz-org/plugins.git#v0.3.0'
+claude plugin install neurosouz --marketplace 'https://github.com/neurosouz-org/plugins.git#v0.4.0'
 ```
 
 Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Проверь через `claude plugin details neurosouz@neurosouz-org`. В разделе Skills должно быть два пункта.
@@ -39,14 +39,14 @@ claude plugin install neurosouz --marketplace 'https://github.com/neurosouz-org/
 Если клиент не знает параметр `--marketplace`, выполни в терминале эти две команды вместо первой.
 
 ```sh
-claude plugin marketplace add 'https://github.com/neurosouz-org/plugins.git#v0.3.0'
+claude plugin marketplace add 'https://github.com/neurosouz-org/plugins.git#v0.4.0'
 claude plugin install neurosouz@neurosouz-org
 ```
 
 ### Codex
 
 ```sh
-codex plugin marketplace add https://github.com/neurosouz-org/plugins.git --ref v0.3.0
+codex plugin marketplace add https://github.com/neurosouz-org/plugins.git --ref v0.4.0
 codex plugin add neurosouz@neurosouz-org
 ```
 
@@ -79,6 +79,14 @@ codex plugin add neurosouz@neurosouz-org
 В одном PR можно предложить новую корневую тему, изменения существующих веток и сам вклад. Редактор решает, что принять. Без снимка агент отметит, что привязка предварительная.
 
 [Как изменить общий плагин](CONTRIBUTING.md) · [Как поделиться одной практикой](https://github.com/neurosouz-org/library/blob/main/CONTRIBUTING.md)
+
+## Авторская Wiki
+
+> Создай у меня Wiki и подключи к Нейросоюзу. Используй выбранную папку проекта и согласованные материалы. Покажи отдельно файлы у меня и черновик одной карточки с переходами в библиотеке. Ничего не публикуй.
+
+> Кто уже исследовал в Нейросоюзе, как найти устаревшее решение? Открой карту и доступные мне авторские Wiki. Покажи выводы со ссылками на просмотренные редакции и пробелы. Только чтение.
+
+Оба запроса обрабатывает `neurosouz-contribute`. Для поиска достаточно обычного доступа участника к GitHub. Закрытое остаётся у автора. Проверку карточки до отправки проводит `neurosouz-proof`.
 
 ## Что устанавливается
 
