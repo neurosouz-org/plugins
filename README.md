@@ -18,39 +18,41 @@ https://raw.githubusercontent.com/neurosouz-org/plugins/main/install.json
 
 ## Установка
 
-Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.4.0](https://github.com/neurosouz-org/plugins/tree/v0.4.0). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
+Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.4.1](https://github.com/neurosouz-org/plugins/tree/v0.4.1). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
+
+Для проверки в любом клиенте сверь имена доступных навыков с папками в `plugins/neurosouz/skills/` выбранного выпуска.
 
 ### BB
 
 ```sh
-bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.4.0
+bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.4.1
 ```
 
-Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки открой список плагинов BB или выполни `bb skill list` и найди оба имени ниже.
+Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки выполни `bb skill list`.
 
 ### Claude Code
 
 ```sh
-claude plugin install neurosouz --marketplace 'https://github.com/neurosouz-org/plugins.git#v0.4.0'
+claude plugin install neurosouz --marketplace 'https://github.com/neurosouz-org/plugins.git#v0.4.1'
 ```
 
-Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Проверь через `claude plugin details neurosouz@neurosouz-org`. В разделе Skills должно быть два пункта.
+Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Выполни `claude plugin details neurosouz@neurosouz-org` и проверь раздел Skills.
 
 Если клиент не знает параметр `--marketplace`, выполни в терминале эти две команды вместо первой.
 
 ```sh
-claude plugin marketplace add 'https://github.com/neurosouz-org/plugins.git#v0.4.0'
+claude plugin marketplace add 'https://github.com/neurosouz-org/plugins.git#v0.4.1'
 claude plugin install neurosouz@neurosouz-org
 ```
 
 ### Codex
 
 ```sh
-codex plugin marketplace add https://github.com/neurosouz-org/plugins.git --ref v0.4.0
+codex plugin marketplace add https://github.com/neurosouz-org/plugins.git --ref v0.4.1
 codex plugin add neurosouz@neurosouz-org
 ```
 
-Первая команда подключает каталог к текущему профилю Codex, вторая устанавливает плагин. Проверь через `codex plugin list --marketplace neurosouz-org`. В каталоге, который напечатала команда установки, проверь обе папки внутри `skills/`. Если подкоманда `plugin` недоступна, проверь версию Codex CLI.
+Первая команда подключает каталог к текущему профилю Codex, вторая устанавливает плагин. Проверь через `codex plugin list --marketplace neurosouz-org`. В каталоге, который напечатала команда установки, открой папку `skills/`. Если подкоманда `plugin` недоступна, проверь версию Codex CLI.
 
 ## Первый запуск
 
@@ -90,7 +92,7 @@ codex plugin add neurosouz@neurosouz-org
 
 ## Что устанавливается
 
-Внутри две инструкции и манифесты клиентов. BB требует серверную точку входа. Её [код](server.ts) не регистрирует инструментов или фоновых задач. В пакете нет MCP-серверов, ключей, подключений к аккаунтам и автоматической отправки материалов. Сам агент продолжает работать с доступами и ограничениями твоего клиента. Для внешних действий требуется отдельное разрешение.
+Внутри инструкции для агента и манифесты клиентов. BB требует серверную точку входа. Её [код](server.ts) не регистрирует инструментов или фоновых задач. В пакете нет MCP-серверов, ключей, подключений к аккаунтам и автоматической отправки материалов. Сам агент продолжает работать с доступами и ограничениями твоего клиента. Для внешних действий требуется отдельное разрешение.
 
 [Карта и примеры](https://github.com/neurosouz-org/library) живут отдельно. Плагин можно использовать с текстом из чата или с разрешённой копией карты. При обновлении статей переустанавливать его не нужно. Если работаешь только в BB, достаточно установки в BB.
 
