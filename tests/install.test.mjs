@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const spec = JSON.parse(read('install.json'));
 const readme = read('README.md');
-const source = 'https://github.com/neurosouz-org/plugins';
+const source = 'https://github.com/neurosouz/plugins';
 const tag = 'v' + JSON.parse(read('package.json')).version;
 
 test('Agent data describes this release and all skills in the package', () => {
@@ -17,15 +17,15 @@ test('Agent data describes this release and all skills in the package', () => {
   assert.deepEqual(spec.verify_source, ['git', 'ls-remote', source+'.git', 'refs/tags/'+tag, 'refs/tags/'+tag+'^{}']);
   const skills = readdirSync(new URL('../plugins/neurosouz/skills/', import.meta.url));
   assert.deepEqual(Object.keys(spec.plugin.skills).sort(), skills.sort());
-  assert.ok(readme.includes('https://raw.githubusercontent.com/neurosouz-org/plugins/main/install.json'));
+  assert.ok(readme.includes('https://raw.githubusercontent.com/neurosouz/plugins/main/install.json'));
   for (const link of Object.values(spec.community).filter(item => item.startsWith('https:'))) {
-    assert.ok(link.startsWith('https://github.com/neurosouz-org/library'));
+    assert.ok(link.startsWith('https://github.com/neurosouz/library'));
     assert.ok(readme.includes(link));
   }
 });
 
 test('Fresh installs use the pinned release, match manual commands and keep existing registries', () => {
-  const fullName = 'neurosouz@neurosouz-org';
+  const fullName = 'neurosouz@neurosouz';
   const gitUrl = source+'.git';
   const {bb, claude_code:claude, codex} = spec.clients;
   assert.deepEqual(bb.install, [['bb', 'plugin', 'install', 'git:'+gitUrl+'@'+tag]]);
@@ -45,7 +45,7 @@ test('Fresh installs use the pinned release, match manual commands and keep exis
 });
 
 test('Inspect and verify call only client information commands', () => {
-  const allowed = /^(bb (plugin (list|source neurosouz)|skill list)|claude plugin (list|marketplace list|install --help|details neurosouz@neurosouz-org)|codex plugin (marketplace list|list --marketplace neurosouz-org) --json)$/;
+  const allowed = /^(bb (plugin (list|source neurosouz)|skill list)|claude plugin (list|marketplace list|install --help|details neurosouz@neurosouz)|codex plugin (marketplace list|list|list --marketplace neurosouz) --json)$/;
   for (const client of Object.values(spec.clients)) {
     assert.ok(client.inspect.length && client.verify.length);
     for (const argv of [...client.inspect, ...client.verify]) {
@@ -63,3 +63,11 @@ test('Discovery does not imply invocation or permission to replace a pinned vers
   assert.doesNotMatch(JSON.stringify(spec),/оба имени|оба навыка|обоих навыков/)
   for(const name of Object.keys(spec.plugin.skills)) assert.ok(readme.includes(name))
 })
+
+test('Check for an existing installation across catalogues before adding a copy', () => {
+  const { claude_code: claude, codex } = spec.clients;
+  assert.ok(claude.inspect.some(argv => argv.join(' ') === 'claude plugin list'));
+  assert.ok(codex.inspect.some(argv => argv.join(' ') === 'codex plugin list --json'));
+  assert.match(spec.workflow.join(' '), /из другого каталога.*остановись до установки второй копии/);
+  assert.ok(readme.includes('neurosouz@neurosouz'));
+});
