@@ -15,7 +15,7 @@ const claude = json(".claude-plugin/marketplace.json");
 
 test("BB and both marketplaces resolve the same skills", () => {
   assert.deepEqual(pkg.bb.skills.map(d => resolve(d)), [resolve(base, "skills")]);
-  assert.equal(claude.name, "neurosouz-org");
+  assert.equal(claude.name, "neurosouz");
   assert.equal(catalog.name, claude.name);
   for (const [market,dir] of [[catalog,catalog.plugins[0].source.path],[claude,claude.plugins[0].source]]) {
     assert.equal(market.plugins.length,1);
@@ -39,7 +39,7 @@ test("Skill headers match directories and docs. No frozen copy of library data",
     assert.equal(text.split("\n")[1], "name: "+name);
     assert.match(text, /^description: ".+"$/m);
     assert.ok(read("README.md").includes("]("+path+")"));
-    assert.ok(text.includes("https://github.com/neurosouz-org/library"));
+    assert.ok(text.includes("https://github.com/neurosouz/library"));
   }
   for(const path of ["map", "lab", "skills", base+"/map", base+"/lab", base+"/hooks", base+"/.mcp.json"]){
     assert.equal(existsSync(path), false, path);
@@ -59,4 +59,17 @@ test("BB plugin loads with no SDK calls or runtime dependencies",async () => {
     await plugin(bb);
     assert.deepEqual(harness.inspection.sdk.calls, []);
   } finally { await harness.lifecycle.dispose(); }
+});
+
+test("Organisation, installation id and manifest links agree", () => {
+  const owner = catalog.name;
+  const repo = 'https://github.com/' + owner + '/plugins';
+  assert.equal(pkg.repository.url, 'git+' + repo + '.git');
+  assert.equal(catalog.plugins[0].name + '@' + owner, 'neurosouz@neurosouz');
+  for (const manifest of ['plugin.json', '.claude-plugin/plugin.json']) {
+    const meta = json(base + '/' + manifest);
+    assert.equal(meta.author.url, 'https://github.com/' + owner);
+    assert.equal(meta.repository, repo);
+    assert.equal(meta.homepage, repo);
+  }
 });
