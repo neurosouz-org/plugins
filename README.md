@@ -1,6 +1,6 @@
 # НЕЙРОСОЮЗ · Навыки для агента
 
-**Автор** помогает разместить опыт в [открытой библиотеке](https://github.com/neurosouz-org/library) и объяснить, какую задачу он решает. **Рецензент** проверяет утверждения и связи до отправки. Прикладные навыки участники выпускают в своих репозиториях. Установки прежних выпусков остаются на выбранной версии.
+**Автор** помогает разместить опыт в [открытой библиотеке](https://github.com/neurosouz/library) и объяснить, какую задачу он решает. **Рецензент** проверяет утверждения и связи до отправки. Прикладные навыки участники выпускают в своих репозиториях. Установки прежних выпусков остаются на выбранной версии.
 
 ## Подключить агента
 
@@ -8,24 +8,26 @@
 
 ```text
 Подключи Нейросоюз в текущем клиенте по инструкции из JSON
-https://raw.githubusercontent.com/neurosouz-org/plugins/main/install.json
-Проверь текущую установку. Разрешён только плагин neurosouz из neurosouz-org/plugins.
+https://raw.githubusercontent.com/neurosouz/plugins/main/install.json
+Проверь текущую установку. Разрешён только плагин neurosouz из neurosouz/plugins.
 Перед изменениями покажи команды и дождись моего согласия.
 Проверь все навыки из JSON, покажи карту задач и предложи первый опыт. Ничего не публикуй.
 ```
 
-[Установить вручную](#установка) · [Попробовать без установки](https://github.com/neurosouz-org/library/blob/main/map/trial.md) · [Карта задач](https://github.com/neurosouz-org/library/blob/main/map/start.md)
+[Установить вручную](#установка) · [Попробовать без установки](https://github.com/neurosouz/library/blob/main/map/trial.md) · [Карта задач](https://github.com/neurosouz/library/blob/main/map/start.md)
 
 ## Установка
 
-Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.4.1](https://github.com/neurosouz-org/plugins/tree/v0.4.1). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
+Для ручной установки выбери один клиент. Нужны сам клиент и Git. Команды для чистого профиля закреплены за [v0.5.0](https://github.com/neurosouz/plugins/tree/v0.5.0). Если каталог уже есть, сначала сверь его источник и версию. Внутри BB выбери BB, даже если на сообщения отвечает Codex или Claude Code. Проверь источник перед подтверждением. После установки открой новый чат.
 
 Для проверки в любом клиенте сверь имена доступных навыков с папками в `plugins/neurosouz/skills/` выбранного выпуска.
+
+Если плагин уже установлен, проверь имя каталога. Начиная с версии 0.5.0 в Claude Code и Codex используется `neurosouz@neurosouz`. Если видишь плагин из другого каталога, остановись. Сначала сверь его источник и версию с владельцем. Переход на новый каталог согласуй отдельно. Сохрани остальные плагины и настройки.
 
 ### BB
 
 ```sh
-bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.4.1
+bb plugin install git:https://github.com/neurosouz/plugins.git@v0.5.0
 ```
 
 Команда добавляет плагин на подключённый сервер BB. Пользователям этого сервера не нужно устанавливать его по отдельности. Для проверки выполни `bb skill list`.
@@ -33,30 +35,30 @@ bb plugin install git:https://github.com/neurosouz-org/plugins.git@v0.4.1
 ### Claude Code
 
 ```sh
-claude plugin install neurosouz --marketplace 'https://github.com/neurosouz-org/plugins.git#v0.4.1'
+claude plugin install neurosouz --marketplace 'https://github.com/neurosouz/plugins.git#v0.5.0'
 ```
 
-Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Выполни `claude plugin details neurosouz@neurosouz-org` и проверь раздел Skills.
+Команда добавляет каталог и плагин в пользовательский профиль Claude Code. Выполни `claude plugin details neurosouz@neurosouz` и проверь раздел Skills.
 
 Если клиент не знает параметр `--marketplace`, выполни в терминале эти две команды вместо первой.
 
 ```sh
-claude plugin marketplace add 'https://github.com/neurosouz-org/plugins.git#v0.4.1'
-claude plugin install neurosouz@neurosouz-org
+claude plugin marketplace add 'https://github.com/neurosouz/plugins.git#v0.5.0'
+claude plugin install neurosouz@neurosouz
 ```
 
 ### Codex
 
 ```sh
-codex plugin marketplace add https://github.com/neurosouz-org/plugins.git --ref v0.4.1
-codex plugin add neurosouz@neurosouz-org
+codex plugin marketplace add https://github.com/neurosouz/plugins.git --ref v0.5.0
+codex plugin add neurosouz@neurosouz
 ```
 
-Первая команда подключает каталог к текущему профилю Codex, вторая устанавливает плагин. Проверь через `codex plugin list --marketplace neurosouz-org`. В каталоге, который напечатала команда установки, открой папку `skills/`. Если подкоманда `plugin` недоступна, проверь версию Codex CLI.
+Первая команда подключает каталог к текущему профилю Codex, вторая устанавливает плагин. Проверь через `codex plugin list --marketplace neurosouz`. В каталоге, который напечатала команда установки, открой папку `skills/`. Если подкоманда `plugin` недоступна, проверь версию Codex CLI.
 
 ## Первый запуск
 
-[Карта задач](https://github.com/neurosouz-org/library/blob/main/map/start.md) · [Опыт на минуту](https://github.com/neurosouz-org/library/blob/main/map/trial.md) · [Как поделиться результатом](https://github.com/neurosouz-org/library/blob/main/CONTRIBUTING.md)
+[Карта задач](https://github.com/neurosouz/library/blob/main/map/start.md) · [Опыт на минуту](https://github.com/neurosouz/library/blob/main/map/trial.md) · [Как поделиться результатом](https://github.com/neurosouz/library/blob/main/CONTRIBUTING.md)
 
 В новом чате отправь один из этих примеров. Доступ к твоим серверам и репозиториям не понадобится.
 
@@ -80,7 +82,7 @@ codex plugin add neurosouz@neurosouz-org
 
 В одном PR можно предложить новую корневую тему, изменения существующих веток и сам вклад. Редактор решает, что принять. Без снимка агент отметит, что привязка предварительная.
 
-[Как изменить общий плагин](CONTRIBUTING.md) · [Как поделиться одной практикой](https://github.com/neurosouz-org/library/blob/main/CONTRIBUTING.md)
+[Как изменить общий плагин](CONTRIBUTING.md) · [Как поделиться одной практикой](https://github.com/neurosouz/library/blob/main/CONTRIBUTING.md)
 
 ## Авторская Wiki
 
@@ -94,7 +96,7 @@ codex plugin add neurosouz@neurosouz-org
 
 Внутри инструкции для агента и манифесты клиентов. BB требует серверную точку входа. Её [код](server.ts) не регистрирует инструментов или фоновых задач. В пакете нет MCP-серверов, ключей, подключений к аккаунтам и автоматической отправки материалов. Сам агент продолжает работать с доступами и ограничениями твоего клиента. Для внешних действий требуется отдельное разрешение.
 
-[Карта и примеры](https://github.com/neurosouz-org/library) живут отдельно. Плагин можно использовать с текстом из чата или с разрешённой копией карты. При обновлении статей переустанавливать его не нужно. Если работаешь только в BB, достаточно установки в BB.
+[Карта и примеры](https://github.com/neurosouz/library) живут отдельно. Плагин можно использовать с текстом из чата или с разрешённой копией карты. При обновлении статей переустанавливать его не нужно. Если работаешь только в BB, достаточно установки в BB.
 
 ## Обновление и удаление
 
@@ -103,9 +105,9 @@ codex plugin add neurosouz@neurosouz-org
 | Клиент | Обновить | Удалить плагин |
 |---|---|---|
 | BB | `bb plugin update neurosouz` | `bb plugin remove neurosouz` |
-| Claude Code | `claude plugin marketplace update neurosouz-org`, затем `claude plugin update neurosouz@neurosouz-org` | `claude plugin uninstall neurosouz@neurosouz-org` |
-| Codex | `codex plugin marketplace upgrade neurosouz-org`, затем `codex plugin add neurosouz@neurosouz-org` | `codex plugin remove neurosouz@neurosouz-org` |
+| Claude Code | `claude plugin marketplace update neurosouz`, затем `claude plugin update neurosouz@neurosouz` | `claude plugin uninstall neurosouz@neurosouz` |
+| Codex | `codex plugin marketplace upgrade neurosouz`, затем `codex plugin add neurosouz@neurosouz` | `codex plugin remove neurosouz@neurosouz` |
 
-Чтобы отключить и каталог, после удаления плагина выполни `claude plugin marketplace remove neurosouz-org` или `codex plugin marketplace remove neurosouz-org` в соответствующем клиенте.
+Чтобы отключить и каталог, после удаления плагина выполни `claude plugin marketplace remove neurosouz` или `codex plugin marketplace remove neurosouz` в соответствующем клиенте.
 
 [Условия использования](LICENSE.md) · [Плагины BB](https://getbb.app/plugin-guide) · [Claude Code](https://code.claude.com/docs/en/plugins/install) · [Плагины OpenAI](https://developers.openai.com/plugins/build/plugins)

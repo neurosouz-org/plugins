@@ -1,13 +1,13 @@
 {
   "name": "neurosouz",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Помогает предложить и проверить вклад в карту Нейросоюза.",
   "author": {
     "name": "НЕЙРОСОЮЗ",
-    "url": "https://github.com/neurosouz-org"
+    "url": "https://github.com/neurosouz"
   },
-  "homepage": "https://github.com/neurosouz-org/plugins",
-  "repository": "https://github.com/neurosouz-org/plugins",
+  "homepage": "https://github.com/neurosouz/plugins",
+  "repository": "https://github.com/neurosouz/plugins",
   "license": "CC-BY-4.0",
   "keywords": [
     "okf",

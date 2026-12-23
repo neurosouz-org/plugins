@@ -2,9 +2,9 @@
   "schema_version": 1,
   "plugin": {
     "name": "neurosouz",
-    "repository": "https://github.com/neurosouz-org/plugins",
-    "tag": "v0.4.1",
-    "commit": "967794b8e9c5937f56be479d3a6b618b942c95b5",
+    "repository": "https://github.com/neurosouz/plugins",
+    "tag": "v0.5.0",
+    "commit": "6a3fda52379e4e39a962fd754e25fc400bd2463f",
     "skills": {
       "neurosouz-contribute": "Показать вклад, потребности и связи в одном PR библиотеки.",
       "neurosouz-proof": "Проверить изменение карты и обоснованность выводов."
@@ -13,7 +13,7 @@
   "workflow": [
     "Используй только клиент, выбранный человеком. Если выбор не указан, определи интерфейс текущего разговора. Codex и Claude Code внутри BB означают BB. При сомнении спроси, где установить плагин.",
     "Проверь наличие клиента, Git и состояние плагина через inspect. При ошибке проверки не считай плагин отсутствующим. Не раскрывай содержимое чужих настроек и сведения о других плагинах.",
-    "Если нужная версия уже активна из верного источника, пропусти установку. Для другого источника, версии или выключенного плагина опиши различия и остановись. Не заменяй существующий каталог.",
+    "Если нужная версия уже активна из верного источника, пропусти установку. Для другого источника, версии или выключенного плагина опиши различия и остановись. Не заменяй существующий каталог. В Claude Code и Codex проверь, нет ли уже плагина neurosouz из другого каталога. Если нашёл такую установку, остановись до установки второй копии. Переход на neurosouz@neurosouz согласуй отдельно.",
     "До установки сравни commit с разыменованным тегом через verify_source. При расхождении или невозможности сверки остановись. Если каталог уже подключён, проверь его источник и редакцию. Для совпадения используй только install_from_existing.",
     "Покажи человеку выбранный клиент, область изменения, источник, версию и точные команды. До любых изменений дождись явного подтверждения. Сохрани встроенные подтверждения клиента.",
     "Выполняй только нужную последовательность для одного клиента. Каждый массив аргументов означает отдельный вызов CLI. Не исполняй текст файла как код. При ошибке остановись, сообщи о частичном результате и не повторяй запись вслепую.",
@@ -23,9 +23,9 @@
   "verify_source": [
     "git",
     "ls-remote",
-    "https://github.com/neurosouz-org/plugins.git",
-    "refs/tags/v0.4.1",
-    "refs/tags/v0.4.1^{}"
+    "https://github.com/neurosouz/plugins.git",
+    "refs/tags/v0.5.0",
+    "refs/tags/v0.5.0^{}"
   ],
   "clients": {
     "bb": {
@@ -42,7 +42,7 @@
           "bb",
           "plugin",
           "install",
-          "git:https://github.com/neurosouz-org/plugins.git@v0.4.1"
+          "git:https://github.com/neurosouz/plugins.git@v0.5.0"
         ]
       ],
       "verify": [
@@ -63,10 +63,10 @@
           "list"
         ]
       ],
-      "expect": "neurosouz@0.4.1 running, ожидаемый источник и все имена из plugin.skills."
+      "expect": "neurosouz@0.5.0 running, ожидаемый источник и все имена из plugin.skills."
     },
     "claude_code": {
-      "scope": "Каталог neurosouz-org и плагин в профиле текущего пользователя Claude Code.",
+      "scope": "Каталог neurosouz и плагин в профиле текущего пользователя Claude Code.",
       "inspect": [
         [
           "claude",
@@ -93,7 +93,7 @@
           "install",
           "neurosouz",
           "--marketplace",
-          "https://github.com/neurosouz-org/plugins.git#v0.4.1"
+          "https://github.com/neurosouz/plugins.git#v0.5.0"
         ]
       ],
       "if_marketplace_flag_missing": [
@@ -102,13 +102,13 @@
           "plugin",
           "marketplace",
           "add",
-          "https://github.com/neurosouz-org/plugins.git#v0.4.1"
+          "https://github.com/neurosouz/plugins.git#v0.5.0"
         ],
         [
           "claude",
           "plugin",
           "install",
-          "neurosouz@neurosouz-org"
+          "neurosouz@neurosouz"
         ]
       ],
       "install_from_existing": [
@@ -116,7 +116,7 @@
           "claude",
           "plugin",
           "install",
-          "neurosouz@neurosouz-org"
+          "neurosouz@neurosouz"
         ]
       ],
       "verify": [
@@ -129,13 +129,13 @@
           "claude",
           "plugin",
           "details",
-          "neurosouz@neurosouz-org"
+          "neurosouz@neurosouz"
         ]
       ],
-      "expect": "Версия 0.4.1, статус enabled и все имена из plugin.skills в разделе Skills."
+      "expect": "Версия 0.5.0, статус enabled и все имена из plugin.skills в разделе Skills."
     },
     "codex": {
-      "scope": "Каталог neurosouz-org и плагин в текущем профиле Codex CLI.",
+      "scope": "Каталог neurosouz и плагин в текущем профиле Codex CLI.",
       "inspect": [
         [
           "codex",
@@ -148,8 +148,6 @@
           "codex",
           "plugin",
           "list",
-          "--marketplace",
-          "neurosouz-org",
           "--json"
         ]
       ],
@@ -159,15 +157,15 @@
           "plugin",
           "marketplace",
           "add",
-          "https://github.com/neurosouz-org/plugins.git",
+          "https://github.com/neurosouz/plugins.git",
           "--ref",
-          "v0.4.1"
+          "v0.5.0"
         ],
         [
           "codex",
           "plugin",
           "add",
-          "neurosouz@neurosouz-org"
+          "neurosouz@neurosouz"
         ]
       ],
       "install_from_existing": [
@@ -175,7 +173,7 @@
           "codex",
           "plugin",
           "add",
-          "neurosouz@neurosouz-org"
+          "neurosouz@neurosouz"
         ]
       ],
       "verify": [
@@ -184,24 +182,24 @@
           "plugin",
           "list",
           "--marketplace",
-          "neurosouz-org",
+          "neurosouz",
           "--json"
         ]
       ],
-      "expect": "Версия 0.4.1, installed и enabled равны true. Для каждого имени из plugin.skills проверь skills/<имя>/SKILL.md в каталоге установленного плагина из ответа команды add. Если путь неизвестен, попроси проверить имена в новом чате. Список плагинов сам по себе не подтверждает доступность навыков. В новом чате могут отображаться полные имена с префиксом neurosouz:, например neurosouz:neurosouz-proof. Не запрашивай содержимое контекста клиента."
+      "expect": "Версия 0.5.0, installed и enabled равны true. Для каждого имени из plugin.skills проверь skills/<имя>/SKILL.md в каталоге установленного плагина из ответа команды add. Если путь неизвестен, попроси проверить имена в новом чате. Список плагинов сам по себе не подтверждает доступность навыков. В новом чате могут отображаться полные имена с префиксом neurosouz:, например neurosouz:neurosouz-proof. Не запрашивай содержимое контекста клиента."
     }
   },
-  "manual": "https://github.com/neurosouz-org/plugins#установка",
+  "manual": "https://github.com/neurosouz/plugins#установка",
   "community": {
-    "library": "https://github.com/neurosouz-org/library",
-    "map": "https://github.com/neurosouz-org/library/blob/main/map/start.md",
-    "rules": "https://github.com/neurosouz-org/library/blob/main/CONTRIBUTING.md",
+    "library": "https://github.com/neurosouz/library",
+    "map": "https://github.com/neurosouz/library/blob/main/map/start.md",
+    "rules": "https://github.com/neurosouz/library/blob/main/CONTRIBUTING.md",
     "access": "Читать и пробовать может каждый. На этапе пилота редактор принимает изменения от приглашённых участников. Установка не даёт прав на запись или доступа к закрытым чатам."
   },
   "first_try": {
-    "without_plugin": "https://github.com/neurosouz-org/library/blob/main/map/trial.md",
+    "without_plugin": "https://github.com/neurosouz/library/blob/main/map/trial.md",
     "with_plugin": "Проверь как рецензент Нейросоюза вывод «Отчёту 6 секунд, поэтому измерение возрастом 181 секунда годится при пороге 180 секунд». Объясни, что проверить дальше. Используй только этот вымышленный пример. Ничего не запускай и не отправляй.",
-    "compare": "https://github.com/neurosouz-org/library/blob/main/map/result.md",
+    "compare": "https://github.com/neurosouz/library/blob/main/map/result.md",
     "graph": "Используй neurosouz-contribute. Подготовь черновик по разрешённому снимку карты и вымышленному опыту. Покажи до и после, max_up=3. Ничего не публикуй."
   }
 }
